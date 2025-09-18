@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #eeff00d8);
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #ffcc0057;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #ffaa00;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    #attempts {
+      margin-top: 10px;
+      font-size: 16px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Guess the Number (1 - 50)</h1>
+  <p>Try to guess the secret number! You have 5 chances.</p>
+
+  <input type="number" id="guessInput" placeholder="Enter number">
+  <button onclick="checkGuess()">Guess</button>
+
+  <p id="message"></p>
+  <p id="attempts"></p>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 50) + 1; // Random number 1–50
+    let attempts = 5;
+
+    // Function to check the guess
+    function checkGuess() {
+      let guess = parseInt(document.getElementById("guessInput").value);
+
+      if (isNaN(guess)) {
+        document.getElementById("message").innerText = "⚠️ Please enter a valid number!";
+        return;
+      }
+
+      // Decrease attempts after each guess
+      attempts--;
+
+      // Condition checks
+      if (guess === secretNumber) {
+        document.getElementById("message").innerText = "🎉 Correct! You guessed the number!";
+        disableGame();
+      } else if (guess > secretNumber) {
+        document.getElementById("message").innerText = "📉 Too high! Try again.";
+      } else {
+        document.getElementById("message").innerText = "📈 Too low! Try again.";
+      }
+
+      // Show remaining attempts
+      document.getElementById("attempts").innerText = "Attempts left: " + attempts;
+
+      // If attempts finish
+      if (attempts === 0 && guess !== secretNumber) {
+        document.getElementById("message").innerText = "❌ Game Over! The number was " + secretNumber;
+        disableGame();
+      }
+    }
+
+    // Function to disable input when game ends
+    function disableGame() {
+      document.getElementById("guessInput").disabled = true;
+    }
+  </script>
+</body>
+</html>
